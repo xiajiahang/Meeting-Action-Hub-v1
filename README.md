@@ -2,6 +2,15 @@
 
 从中文会议转写生成纪要、决策和可追溯待办。在工作台查看风险，在看板维护进度，并下载 Markdown 纪要。
 
+## 获取项目
+
+```bash
+git clone https://github.com/xiajiahang/Meeting-Action-Hub-v1.git
+cd Meeting-Action-Hub-v1
+```
+
+仓库为私有仓库，克隆时需要使用有访问权限的 GitHub 账户。
+
 ## 本地启动
 
 需要 Python 3.12、uv 和 Node.js 22.12+。
@@ -19,7 +28,7 @@ npm ci --prefix frontend
 npm run dev --prefix frontend
 ```
 
-打开 [会后行动台](http://localhost:5173) 或 [API 文档](http://localhost:8000/docs)。首次启动会从工作簿导入 3 场会议、83 条发言，并附上基于原文的人工标注纪要。样例可直接查看、编辑和导出。
+打开 [会后行动台](http://localhost:5173) 或 [API 文档](http://localhost:8000/docs)。首次启动会从工作簿导入 3 场会议、83 条发言，并附上基于原文的人工标注纪要。样例可直接查看、编辑和导出。若希望从空白数据库开始，在首次启动前设置 `MEETING_SEED_DEMO=0`。该设置只控制自动导入，已有记录会保留。
 
 ## 配置分析模型
 
@@ -27,7 +36,12 @@ npm run dev --prefix frontend
 
 如需启用 DeepAgents，复制 `.env.example` 为 `.env`，取消 `MEETING_MODEL`、`OPENAI_BASE_URL` 和 `OPENAI_API_KEY` 三行的注释，填入密钥并重启后端。示例使用 DeepSeek V4 Flash 的 OpenAI 兼容端点。远程模式会将会议标题、日期及转写发送给该模型服务。
 
-导入转写并确认预览后，点击“生成纪要”。分析失败时会议原文仍已保存，可从详情页重试。
+## 前端操作
+
+1. 点击「新建会议」，粘贴转写，或上传 TXT、MD、XLSX 文件。使用项目中的 `D3_会议记录.xlsx` 可在下拉框中选择一场会议。
+2. 确认标题、日期及转写预览，点击「生成纪要」。标题、日期及转写一致时会打开已有记录。分析失败时，会议原文仍已保存，可从详情页重试。
+3. 在详情页查看摘要和分组决策。在「待办」卡片核对负责人、期限、来源时间戳和承诺类型，点击「查看原文」复核。
+4. 在「任务看板」修改任务状态，或回到详情页右上角点击「导出 Markdown」。
 
 粘贴转写示例：
 
@@ -51,10 +65,13 @@ npm run dev --prefix frontend
 
 人工标注保存在 `backend/demo.py`。标注来源为随项目提供的工作簿，可用于展示与复核。远程模式需要有效模型凭据。
 
-运行后端回归测试：
+## 开发验证
+
+运行后端回归测试并构建前端。
 
 ```bash
 .venv/bin/python -m unittest discover -s backend/tests
+npm run build --prefix frontend
 ```
 
 测试使用临时数据库和替代模型响应，覆盖样本导入、发言引用校验、生成结果持久化、编辑与 Markdown 导出。
