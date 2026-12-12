@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会议纪要详情 — 会后行动台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5645d4',
+        'primary-pressed': '#4534b3',
+        'primary-deep': '#3a2a99',
+        'on-primary': '#ffffff',
+        'brand-navy': '#0a1530',
+        'brand-navy-deep': '#070f24',
+        'brand-navy-mid': '#1a2a52',
+        'link-blue': '#0075de',
+        'link-blue-pressed': '#005bab',
+        'brand-orange': '#dd5b00',
+        'brand-orange-deep': '#793400',
+        'brand-pink': '#ff64c8',
+        'brand-pink-deep': '#a02e6d',
+        'brand-purple': '#7b3ff2',
+        'brand-purple-300': '#d6b6f6',
+        'brand-purple-800': '#391c57',
+        'brand-teal': '#2a9d99',
+        'brand-green': '#1aae39',
+        'brand-yellow': '#f5d75e',
+        'brand-brown': '#523410',
+        'card-tint-peach': '#ffe8d4',
+        'card-tint-rose': '#fde0ec',
+        'card-tint-mint': '#d9f3e1',
+        'card-tint-lavender': '#e6e0f5',
+        'card-tint-sky': '#dcecfa',
+        'card-tint-yellow': '#fef7d6',
+        'card-tint-yellow-bold': '#f9e79f',
+        'card-tint-cream': '#f8f5e8',
+        'card-tint-gray': '#f0eeec',
+        'canvas': '#ffffff',
+        'surface': '#f6f5f4',
+        'surface-soft': '#fafaf9',
+        'hairline': '#e5e3df',
+        'hairline-soft': '#ede9e4',
+        'hairline-strong': '#c8c4be',
+        'ink-deep': '#000000',
+        'ink': '#1a1a1a',
+        'charcoal': '#37352f',
+        'slate': '#5d5b54',
+        'steel': '#787671',
+        'stone': '#a4a097',
+        'muted': '#bbb8b1',
+        'on-dark': '#ffffff',
+        'on-dark-muted': '#a4a097',
+        'semantic-success': '#1aae39',
+        'semantic-warning': '#dd5b00',
+        'semantic-error': '#e03131',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'xxl': '20px',
+        'xxxl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'xxxl': '40px',
+        'section-sm': '48px',
+        'section': '64px',
+        'section-lg': '96px',
+        'hero': '120px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'subtitle': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['80px', { lineHeight: '1.05', letterSpacing: '-2px', fontWeight: '600' }],
+        'hero-display-mobile': ['32px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['56px', { lineHeight: '1.1', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'heading-1': ['48px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'heading-1-mobile': ['32px', { lineHeight: '1.25', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading-2': ['36px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'heading-2-mobile': ['28px', { lineHeight: '1.25', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading-3': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'heading-4': ['22px', { lineHeight: '1.3', fontWeight: '600' }],
+        'heading-5': ['18px', { lineHeight: '1.4', fontWeight: '600' }],
+        'subtitle': ['18px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '1.55', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm-medium': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'caption': ['13px', { lineHeight: '1.4', fontWeight: '400' }],
+        'caption-bold': ['13px', { lineHeight: '1.4', fontWeight: '600' }],
+        'micro': ['12px', { lineHeight: '1.4', fontWeight: '500' }],
+        'micro-uppercase': ['12px', { lineHeight: '1.4', letterSpacing: '1px', fontWeight: '600' }],
+        'button-md': ['14px', { lineHeight: '1.3', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (Shared Shell) -->
+    <aside class="w-64 bg-surface border-r border-hairline min-h-[1024px] flex flex-col justify-between flex-shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-md flex flex-col gap-lg">
+        <div class="flex items-center justify-between px-xs py-xxs">
+          <div class="flex items-center gap-xs">
+            <div class="w-7 h-7 rounded-sm bg-brand-navy text-on-dark flex items-center justify-center font-heading text-body-sm-medium">
+              <span data-design-text-token="body-sm-medium">M</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-heading text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">会后行动台</span>
+              <span class="font-micro text-micro text-slate" data-design-text-token="micro">Meeting Action Hub</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-slate text-body-md" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <nav aria-label="主导航" class="flex flex-col gap-xxs">
+          <a href="../workbench/Workbench.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">home</span>
+              <span data-design-text-token="body-sm">工作台</span>
+            </span>
+          </a>
+          <a href="../new-meeting/NewMeeting.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">add_box</span>
+              <span data-design-text-token="body-sm">新建会议</span>
+            </span>
+          </a>
+          <a href="../task-kanban/TaskKanban.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">view_kanban</span>
+              <span data-design-text-token="body-sm">任务看板</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center bg-canvas border border-hairline text-charcoal font-micro text-micro rounded-full px-xs py-xxs tabular-nums">
+              <span data-design-text-token="micro">4</span>
+            </span>
+          </a>
+          <a href="../decision-log/DecisionLog.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">gavel</span>
+              <span data-design-text-token="body-sm">决策记录</span>
+            </span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-xs pt-sm border-t border-hairline">
+          <span class="px-sm font-micro text-micro-uppercase text-slate" data-design-text-token="micro-uppercase">最近会议</span>
+          <div class="flex flex-col gap-xxs">
+            <a href="../meeting-detail/MeetingDetail.html" class="flex items-center gap-xs px-sm py-xs rounded-sm bg-card-tint-gray text-ink font-body text-body-sm-medium">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+              <span class="truncate" data-design-text-token="body-sm-medium">Q4 新版本产品评审会</span>
+            </a>
+            <a href="../meeting-detail/MeetingDetail.html" class="flex items-center gap-xs px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-slate" aria-hidden="true">description</span>
+              <span class="truncate" data-design-text-token="body-sm">产品研发周会 · 第50周</span>
+            </a>
+            <a href="../meeting-detail/MeetingDetail.html" class="flex items-center gap-xs px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-slate" aria-hidden="true">description</span>
+              <span class="truncate" data-design-text-token="body-sm">重点客户交付复盘会</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-md border-t border-hairline flex items-center justify-between text-slate">
+        <div class="flex items-center gap-xs">
+          <span class="w-2 h-2 rounded-full bg-semantic-success"></span>
+          <span class="font-micro text-micro" data-design-text-token="micro">DeepAgents 就绪</span>
+        </div>
+        <span class="font-micro text-micro tabular-nums" data-design-text-token="micro">v1.0</span>
+      </div>
+    </aside>
+
+    <!-- Main Content + Evidence Drawer -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Detail Header -->
+      <header class="h-14 border-b border-hairline bg-canvas px-xl flex items-center justify-between gap-md sticky top-0 z-10">
+        <div class="flex items-center gap-sm">
+          <a href="../workbench/Workbench.html" class="inline-flex items-center gap-xxs text-slate hover:text-ink font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="body-sm">返回工作台</span>
+          </a>
+          <span class="text-muted">/</span>
+          <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">Q4 新版本产品评审会</span>
+        </div>
+
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs bg-canvas hover:bg-surface text-ink border border-hairline-strong font-button text-button-md rounded-md px-md py-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">markdown</span>
+          <span data-design-text-token="button-md">导出 Markdown</span>
+        </button>
+      </header>
+
+      <!-- Workspace Split: Main Document (left) + Evidence Drawer (right) -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+        <!-- Main Document Column (8 cols) -->
+        <main class="lg:col-span-8 p-xl flex flex-col gap-lg border-r border-hairline">
+          <!-- Meeting Document Header (Notion Page Style) -->
+          <section class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="bg-card-tint-lavender text-brand-purple-800 font-caption text-caption-bold rounded-sm px-xs py-xxs" data-design-text-token="caption-bold">产品评审</span>
+              <span class="font-caption text-caption text-slate tabular-nums" data-design-text-token="caption">会议日期：2026-12-10</span>
+              <span class="text-muted">·</span>
+              <span class="inline-flex items-center gap-xxs bg-card-tint-peach text-brand-orange-deep font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">已生成，2 项待人工确认</span>
+            </div>
+            <h1 class="font-heading text-heading-3 text-ink" data-design-text-token="heading-3">Q4 新版本产品评审会纪要</h1>
+            <p class="font-body text-body-sm text-slate max-w-prose" data-design-text-token="body-sm">本次会议围绕新版本交付排期、技术方案 B 选型及客户端原型修改展开。共识别 3 个核心议题、4 项决策状态与 6 条可追溯行动项。</p>
+          </section>
+
+          <!-- Segmented Tabs (Notion Style) -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-lg">
+            <div role="tablist" aria-label="会议纪要分区" class="flex items-center gap-lg border-b border-hairline">
+              <button role="tab" data-tab="actions" aria-selected="true" class="tab-btn py-sm px-xxs border-b-2 border-ink text-ink font-body text-body-sm-medium">
+                <span data-design-text-token="body-sm-medium">待办清单 (4)</span>
+              </button>
+              <button role="tab" data-tab="decisions" aria-selected="false" class="tab-btn py-sm px-xxs border-b-2 border-transparent text-slate hover:text-ink font-body text-body-sm-medium">
+                <span data-design-text-token="body-sm-medium">决策记录 (3)</span>
+              </button>
+              <button role="tab" data-tab="summary" aria-selected="false" class="tab-btn py-sm px-xxs border-b-2 border-transparent text-slate hover:text-ink font-body text-body-sm-medium">
+                <span data-design-text-token="body-sm-medium">议题摘要 (3)</span>
+              </button>
+              <button role="tab" data-tab="risks" aria-selected="false" class="tab-btn py-sm px-xxs border-b-2 border-transparent text-slate hover:text-ink font-body text-body-sm-medium">
+                <span data-design-text-token="body-sm-medium">风险提示 (2)</span>
+              </button>
+            </div>
+
+            <!-- Panel: Action Items (Active) -->
+            <div id="panel-actions" role="tabpanel" class="tab-panel flex flex-col gap-md">
+              <div class="bg-canvas border border-hairline rounded-lg overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline">
+                      <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">待办事项</th>
+                      <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">负责人</th>
+                      <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">截止时间</th>
+                      <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">状态 / 风险</th>
+                      <th class="py-sm px-md font-caption text-caption-bold text-slate text-right" data-design-text-token="caption-bold">证据</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline-soft">
+                    <!-- Row 1: Verbal commitment + Correction -->
+                    <tr class="hover:bg-surface-soft transition-colors duration-state-change">
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs">
+                          <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">完成客户端原型修改</span>
+                          <span class="font-caption text-caption text-slate" data-design-text-token="caption">含口误纠正：原“周五”已修正为“周四”</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs">
+                          <span class="font-body text-body-sm text-ink" data-design-text-token="body-sm">小王</span>
+                          <span class="inline-flex w-fit items-center bg-card-tint-lavender text-brand-purple-800 font-micro text-micro rounded-full px-xs py-xxs" data-design-text-token="micro">口头承诺</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs tabular-nums">
+                          <span class="font-body text-body-sm text-ink" data-design-text-token="body-sm">2026-12-11</span>
+                          <span class="font-micro text-micro text-slate" data-design-text-token="micro">原文：周四前</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <span class="inline-flex items-center gap-xxs bg-card-tint-mint text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                          <span class="w-1.5 h-1.5 rounded-full bg-semantic-success"></span>
+                          已确认
+                        </span>
+                      </td>
+                      <td class="py-md px-md text-right">
+                        <button type="button" onclick="selectEvidence(&#39;U002&#39;)" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:05:32</button>
+                      </td>
+                    </tr>
+
+                    <!-- Row 2: Missing Owner -->
+                    <tr class="hover:bg-surface-soft transition-colors duration-state-change">
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs">
+                          <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">补充新版权限模块技术文档</span>
+                          <span class="font-caption text-caption text-slate" data-design-text-token="caption">未指派具体人选，禁止自动猜测</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <button type="button" class="inline-flex items-center gap-xxs bg-card-tint-rose text-brand-pink-deep font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">+ 指定负责人</button>
+                      </td>
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs tabular-nums">
+                          <span class="font-body text-body-sm text-ink" data-design-text-token="body-sm">下周（范围）</span>
+                          <span class="font-micro text-micro text-slate" data-design-text-token="micro">原文：下周得补</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <span class="inline-flex items-center gap-xxs bg-card-tint-rose text-brand-pink-deep font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                          <span class="w-1.5 h-1.5 rounded-full bg-semantic-error"></span>
+                          待认领
+                        </span>
+                      </td>
+                      <td class="py-md px-md text-right">
+                        <button type="button" onclick="selectEvidence(&#39;U004&#39;)" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:12:18</button>
+                      </td>
+                    </tr>
+
+                    <!-- Row 3: Vague Deadline -->
+                    <tr class="hover:bg-surface-soft transition-colors duration-state-change">
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs">
+                          <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">跟进大客户导出卡顿日志排查</span>
+                          <span class="font-caption text-caption text-slate" data-design-text-token="caption">期限含糊（“尽快”），未生成具体日期</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs">
+                          <span class="font-body text-body-sm text-ink" data-design-text-token="body-sm">陈工</span>
+                          <span class="inline-flex w-fit items-center bg-card-tint-lavender text-brand-purple-800 font-micro text-micro rounded-full px-xs py-xxs" data-design-text-token="micro">口头承诺</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <button type="button" class="inline-flex items-center gap-xxs bg-card-tint-peach text-brand-orange-deep font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">原文：尽快</button>
+                      </td>
+                      <td class="py-md px-md">
+                        <span class="inline-flex items-center gap-xxs bg-card-tint-peach text-brand-orange-deep font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                          <span class="w-1.5 h-1.5 rounded-full bg-semantic-warning"></span>
+                          期限模糊
+                        </span>
+                      </td>
+                      <td class="py-md px-md text-right">
+                        <button type="button" onclick="selectEvidence(&#39;U005&#39;)" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:18:45</button>
+                      </td>
+                    </tr>
+
+                    <!-- Row 4: Confirmed -->
+                    <tr class="hover:bg-surface-soft transition-colors duration-state-change">
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs">
+                          <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">同步方案 B 接口变更清单给前端团队</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <span class="font-body text-body-sm text-ink" data-design-text-token="body-sm">李四</span>
+                      </td>
+                      <td class="py-md px-md">
+                        <div class="flex flex-col gap-xxs tabular-nums">
+                          <span class="font-body text-body-sm text-ink" data-design-text-token="body-sm">2026-12-11</span>
+                          <span class="font-micro text-micro text-slate" data-design-text-token="micro">原文：明天上午</span>
+                        </div>
+                      </td>
+                      <td class="py-md px-md">
+                        <span class="inline-flex items-center gap-xxs bg-card-tint-mint text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                          <span class="w-1.5 h-1.5 rounded-full bg-semantic-success"></span>
+                          人工已确认
+                        </span>
+                      </td>
+                      <td class="py-md px-md text-right">
+                        <button type="button" onclick="selectEvidence(&#39;U004&#39;)" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:13:02</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Panel: Decisions (Hidden by default) -->
+            <div id="panel-decisions" role="tabpanel" class="tab-panel hidden flex-col gap-sm">
+              <article class="bg-canvas border border-hairline rounded-lg p-lg flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center gap-xxs bg-card-tint-mint text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">已决定</span>
+                    <h3 class="font-heading text-body-md-medium text-ink" data-design-text-token="body-md-medium">技术选型采用方案 B</h3>
+                  </div>
+                  <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">团队一致同意下一阶段采用方案 B，替代此前讨论的方案 A。</p>
+                </div>
+                <button type="button" onclick="selectEvidence(&#39;U004&#39;)" class="font-caption text-caption-bold text-link-blue tabular-nums flex-shrink-0" data-design-text-token="caption-bold">00:12:18</button>
+              </article>
+              <article class="bg-canvas border border-hairline rounded-lg p-lg flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center gap-xxs bg-card-tint-yellow text-brand-brown font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">讨论中</span>
+                    <h3 class="font-heading text-body-md-medium text-ink" data-design-text-token="body-md-medium">是否引入异步导出队列</h3>
+                  </div>
+                  <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">会上仅有人提议，尚未形成最终结论，需下周继续评估。</p>
+                </div>
+                <button type="button" onclick="selectEvidence(&#39;U005&#39;)" class="font-caption text-caption-bold text-link-blue tabular-nums flex-shrink-0" data-design-text-token="caption-bold">00:24:09</button>
+              </article>
+            </div>
+
+            <!-- Panel: Summary (Hidden by default) -->
+            <div id="panel-summary" role="tabpanel" class="tab-panel hidden flex-col gap-sm">
+              <article class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-xs">
+                <h3 class="font-heading text-body-md-medium text-ink" data-design-text-token="body-md-medium">议题一：新版本交付与原型修订</h3>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">明确客户端原型由小王负责，并将原定周五的交付节点提前至周四下班前。</p>
+              </article>
+              <article class="bg-canvas border border-hairline rounded-lg p-lg flex flex-col gap-xs">
+                <h3 class="font-heading text-body-md-medium text-ink" data-design-text-token="body-md-medium">议题二：技术选型与权限文档</h3>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">确定采用方案 B，同时提出下周需补充权限模块文档（暂未确定责任人）。</p>
+              </article>
+            </div>
+
+            <!-- Panel: Risks (Hidden by default) -->
+            <div id="panel-risks" role="tabpanel" class="tab-panel hidden flex-col gap-sm">
+              <article class="bg-card-tint-rose rounded-lg p-lg flex flex-col gap-xs">
+                <span class="font-caption text-caption-bold text-brand-pink-deep" data-design-text-token="caption-bold">OWNER_MISSING · 高关注</span>
+                <p class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">“补充新版权限模块技术文档”缺少明确负责人，请人工指派。</p>
+              </article>
+              <article class="bg-card-tint-peach rounded-lg p-lg flex flex-col gap-xs">
+                <span class="font-caption text-caption-bold text-brand-orange-deep" data-design-text-token="caption-bold">DEADLINE_AMBIGUOUS · 中关注</span>
+                <p class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">“跟进大客户导出卡顿日志排查”仅提到“尽快”，需补充具体日期。</p>
+              </article>
+            </div>
+          </div>
+        </main>
+
+        <!-- Right Evidence Drawer (4 cols) -->
+        <aside aria-label="原文证据抽屉" class="lg:col-span-4 bg-surface-soft p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between pb-sm border-b border-hairline">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-primary text-heading-5" aria-hidden="true">format_quote</span>
+              <h2 class="font-heading text-heading-5 text-ink" data-design-text-token="heading-5">原文证据追溯</h2>
+            </div>
+            <span id="active-utterance-badge" class="bg-card-tint-lavender text-brand-purple-800 font-micro text-micro rounded-full px-sm py-xxs tabular-nums" data-design-text-token="micro">当前定位 · U002</span>
+          </div>
+
+          <p class="font-caption text-caption text-slate" data-design-text-token="caption">点击左侧任意决策或待办的时间戳，即可在此高亮对应原始发言与上下文。</p>
+
+          <div class="flex flex-col gap-sm">
+            <div id="ev-U001" class="evidence-item bg-canvas border border-hairline rounded-md p-md flex flex-col gap-xxs">
+              <div class="flex items-center justify-between">
+                <span class="font-caption text-caption-bold text-ink" data-design-text-token="caption-bold">张三 · U001</span>
+                <span class="font-micro text-micro text-slate tabular-nums" data-design-text-token="micro">00:00:12</span>
+              </div>
+              <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">我们先讨论新版本的交付计划，这次主要定一下方案和排期。</p>
+            </div>
+
+            <div id="ev-U002" class="evidence-item bg-card-tint-yellow border border-hairline-strong rounded-md p-md flex flex-col gap-xxs">
+              <div class="flex items-center justify-between">
+                <span class="font-caption text-caption-bold text-ink" data-design-text-token="caption-bold">张三 · U002（已命中证据）</span>
+                <span class="font-micro text-micro text-charcoal tabular-nums" data-design-text-token="micro">00:05:32</span>
+              </div>
+              <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">客户端原型这块，小王你来负责按评审意见改一下，周五前交。不对，改一下，周四前交吧。</p>
+            </div>
+
+            <div id="ev-U003" class="evidence-item bg-canvas border border-hairline rounded-md p-md flex flex-col gap-xxs">
+              <div class="flex items-center justify-between">
+                <span class="font-caption text-caption-bold text-ink" data-design-text-token="caption-bold">小王 · U003</span>
+                <span class="font-micro text-micro text-slate tabular-nums" data-design-text-token="micro">00:05:48</span>
+              </div>
+              <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">好的，我来负责，周四下班前发出来。</p>
+            </div>
+
+            <div id="ev-U004" class="evidence-item bg-canvas border border-hairline rounded-md p-md flex flex-col gap-xxs">
+              <div class="flex items-center justify-between">
+                <span class="font-caption text-caption-bold text-ink" data-design-text-token="caption-bold">李四 · U004</span>
+                <span class="font-micro text-micro text-slate tabular-nums" data-design-text-token="micro">00:12:18</span>
+              </div>
+              <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">技术选型上大家讨论下来都同意采用方案 B，那就定方案 B。另外新版权限文档下周得补一版。</p>
+            </div>
+
+            <div id="ev-U005" class="evidence-item bg-canvas border border-hairline rounded-md p-md flex flex-col gap-xxs">
+              <div class="flex items-center justify-between">
+                <span class="font-caption text-caption-bold text-ink" data-design-text-token="caption-bold">陈工 · U005</span>
+                <span class="font-micro text-micro text-slate tabular-nums" data-design-text-token="micro">00:18:45</span>
+              </div>
+              <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">大客户导出卡顿的日志我来跟进排查，尽快给结论。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-selected', String(isCurrent));
+          b.classList.toggle('border-ink', isCurrent);
+          b.classList.toggle('text-ink', isCurrent);
+          b.classList.toggle('border-transparent', !isCurrent);
+          b.classList.toggle('text-steel', !isCurrent);
+        });
+        tabPanels.forEach((p) => {
+          const match = p.id === 'panel-' + target;
+          p.classList.toggle('hidden', !match);
+          p.classList.toggle('flex', match);
+        });
+      });
+    });
+
+    function selectEvidence(uid) {
+      const badge = document.getElementById('active-utterance-badge');
+      if (badge) badge.textContent = '当前定位 · ' + uid;
+      document.querySelectorAll('.evidence-item').forEach((el) => {
+        const active = el.id === 'ev-' + uid;
+        el.classList.toggle('bg-card-tint-yellow', active);
+        el.classList.toggle('border-hairline-strong', active);
+        el.classList.toggle('bg-canvas', !active);
+        el.classList.toggle('border-hairline', !active);
+      });
+    }
+  </script>
+
+
+</body></html>

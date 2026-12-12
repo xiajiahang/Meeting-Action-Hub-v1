@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>决策记录 — 会后行动台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5645d4',
+        'primary-pressed': '#4534b3',
+        'primary-deep': '#3a2a99',
+        'on-primary': '#ffffff',
+        'brand-navy': '#0a1530',
+        'brand-navy-deep': '#070f24',
+        'brand-navy-mid': '#1a2a52',
+        'link-blue': '#0075de',
+        'link-blue-pressed': '#005bab',
+        'brand-orange': '#dd5b00',
+        'brand-orange-deep': '#793400',
+        'brand-pink': '#ff64c8',
+        'brand-pink-deep': '#a02e6d',
+        'brand-purple': '#7b3ff2',
+        'brand-purple-300': '#d6b6f6',
+        'brand-purple-800': '#391c57',
+        'brand-teal': '#2a9d99',
+        'brand-green': '#1aae39',
+        'brand-yellow': '#f5d75e',
+        'brand-brown': '#523410',
+        'card-tint-peach': '#ffe8d4',
+        'card-tint-rose': '#fde0ec',
+        'card-tint-mint': '#d9f3e1',
+        'card-tint-lavender': '#e6e0f5',
+        'card-tint-sky': '#dcecfa',
+        'card-tint-yellow': '#fef7d6',
+        'card-tint-yellow-bold': '#f9e79f',
+        'card-tint-cream': '#f8f5e8',
+        'card-tint-gray': '#f0eeec',
+        'canvas': '#ffffff',
+        'surface': '#f6f5f4',
+        'surface-soft': '#fafaf9',
+        'hairline': '#e5e3df',
+        'hairline-soft': '#ede9e4',
+        'hairline-strong': '#c8c4be',
+        'ink-deep': '#000000',
+        'ink': '#1a1a1a',
+        'charcoal': '#37352f',
+        'slate': '#5d5b54',
+        'steel': '#787671',
+        'stone': '#a4a097',
+        'muted': '#bbb8b1',
+        'on-dark': '#ffffff',
+        'on-dark-muted': '#a4a097',
+        'semantic-success': '#1aae39',
+        'semantic-warning': '#dd5b00',
+        'semantic-error': '#e03131',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'xxl': '20px',
+        'xxxl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'xxxl': '40px',
+        'section-sm': '48px',
+        'section': '64px',
+        'section-lg': '96px',
+        'hero': '120px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'subtitle': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-display': ['80px', { lineHeight: '1.05', letterSpacing: '-2px', fontWeight: '600' }],
+        'hero-display-mobile': ['32px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['56px', { lineHeight: '1.1', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'heading-1': ['48px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'heading-1-mobile': ['32px', { lineHeight: '1.25', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading-2': ['36px', { lineHeight: '1.2', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'heading-2-mobile': ['28px', { lineHeight: '1.25', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading-3': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'heading-4': ['22px', { lineHeight: '1.3', fontWeight: '600' }],
+        'heading-5': ['18px', { lineHeight: '1.4', fontWeight: '600' }],
+        'subtitle': ['18px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-md-medium': ['16px', { lineHeight: '1.55', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm-medium': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'caption': ['13px', { lineHeight: '1.4', fontWeight: '400' }],
+        'caption-bold': ['13px', { lineHeight: '1.4', fontWeight: '600' }],
+        'micro': ['12px', { lineHeight: '1.4', fontWeight: '500' }],
+        'micro-uppercase': ['12px', { lineHeight: '1.4', letterSpacing: '1px', fontWeight: '600' }],
+        'button-md': ['14px', { lineHeight: '1.3', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (Shared Shell) -->
+    <aside class="w-64 bg-surface border-r border-hairline min-h-[1024px] flex flex-col justify-between flex-shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-md flex flex-col gap-lg">
+        <div class="flex items-center justify-between px-xs py-xxs">
+          <div class="flex items-center gap-xs">
+            <div class="w-7 h-7 rounded-sm bg-brand-navy text-on-dark flex items-center justify-center font-heading text-body-sm-medium">
+              <span data-design-text-token="body-sm-medium">M</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-heading text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">会后行动台</span>
+              <span class="font-micro text-micro text-slate" data-design-text-token="micro">Meeting Action Hub</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-slate text-body-md" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <nav aria-label="主导航" class="flex flex-col gap-xxs">
+          <a href="../workbench/Workbench.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">home</span>
+              <span data-design-text-token="body-sm">工作台</span>
+            </span>
+          </a>
+          <a href="../new-meeting/NewMeeting.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">add_box</span>
+              <span data-design-text-token="body-sm">新建会议</span>
+            </span>
+          </a>
+          <a href="../task-kanban/TaskKanban.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5 text-slate" aria-hidden="true">view_kanban</span>
+              <span data-design-text-token="body-sm">任务看板</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center bg-canvas border border-hairline text-charcoal font-micro text-micro rounded-full px-xs py-xxs tabular-nums">
+              <span data-design-text-token="micro">4</span>
+            </span>
+          </a>
+          <a href="../decision-log/DecisionLog.html" class="flex items-center justify-between px-sm py-xs rounded-sm bg-card-tint-gray text-ink font-body text-body-sm-medium">
+            <span class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-heading-5" aria-hidden="true">gavel</span>
+              <span data-design-text-token="body-sm-medium">决策记录</span>
+            </span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-xs pt-sm border-t border-hairline">
+          <span class="px-sm font-micro text-micro-uppercase text-slate" data-design-text-token="micro-uppercase">最近会议</span>
+          <div class="flex flex-col gap-xxs">
+            <a href="../meeting-detail/MeetingDetail.html" class="flex items-center gap-xs px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-slate" aria-hidden="true">description</span>
+              <span class="truncate" data-design-text-token="body-sm">Q4 新版本产品评审会</span>
+            </a>
+            <a href="../meeting-detail/MeetingDetail.html" class="flex items-center gap-xs px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-slate" aria-hidden="true">description</span>
+              <span class="truncate" data-design-text-token="body-sm">产品研发周会 · 第50周</span>
+            </a>
+            <a href="../meeting-detail/MeetingDetail.html" class="flex items-center gap-xs px-sm py-xs rounded-sm text-charcoal hover:bg-card-tint-gray font-body text-body-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-slate" aria-hidden="true">description</span>
+              <span class="truncate" data-design-text-token="body-sm">重点客户交付复盘会</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-md border-t border-hairline flex items-center justify-between text-slate">
+        <div class="flex items-center gap-xs">
+          <span class="w-2 h-2 rounded-full bg-semantic-success"></span>
+          <span class="font-micro text-micro" data-design-text-token="micro">DeepAgents 就绪</span>
+        </div>
+        <span class="font-micro text-micro tabular-nums" data-design-text-token="micro">v1.0</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar (Shared Shell) -->
+      <header class="h-14 border-b border-hairline bg-canvas px-xl flex items-center justify-between gap-md sticky top-0 z-10">
+        <div class="flex items-center gap-xs text-slate">
+          <span class="font-body text-body-sm text-ink font-medium" data-design-text-token="body-sm-medium">决策记录</span>
+          <span class="text-muted">/</span>
+          <span class="font-body text-body-sm text-slate" data-design-text-token="body-sm">跨会议决策台账与状态演化</span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="relative w-64">
+            <span class="material-symbols-outlined text-slate text-body-md absolute left-sm top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="搜索会议、待办或决策..." aria-label="全局搜索" class="w-full h-9 bg-surface border border-hairline rounded-md pl-xl pr-sm font-body text-body-sm text-ink placeholder:text-slate focus:outline-none focus:border-primary focus:ring-0">
+          </div>
+          <a href="../new-meeting/NewMeeting.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs bg-primary hover:bg-primary-pressed text-on-primary font-button text-button-md rounded-md px-md py-xs transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="button-md">新建会议纪要</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="p-xl max-w-6xl w-full mx-auto flex flex-col gap-lg">
+        <section class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xxs">
+            <h1 class="font-heading text-heading-3 text-ink" data-design-text-token="heading-3">决策记录库</h1>
+            <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">严格区分“已决定”与“提议 / 讨论中 / 已否决 / 被替代”，每条决策均绑定原始发言依据。</p>
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div class="flex flex-wrap items-center gap-xs">
+            <button type="button" data-filter="all" class="filter-pill bg-ink-deep text-on-dark font-body text-body-sm-medium rounded-full px-md py-xs">
+              <span data-design-text-token="body-sm-medium">全部 (5)</span>
+            </button>
+            <button type="button" data-filter="decided" class="filter-pill bg-transparent hover:bg-surface text-slate border border-hairline font-body text-body-sm-medium rounded-full px-md py-xs">
+              <span data-design-text-token="body-sm-medium">已决定</span>
+            </button>
+            <button type="button" data-filter="under_discussion" class="filter-pill bg-transparent hover:bg-surface text-slate border border-hairline font-body text-body-sm-medium rounded-full px-md py-xs">
+              <span data-design-text-token="body-sm-medium">讨论中</span>
+            </button>
+            <button type="button" data-filter="superseded" class="filter-pill bg-transparent hover:bg-surface text-slate border border-hairline font-body text-body-sm-medium rounded-full px-md py-xs">
+              <span data-design-text-token="body-sm-medium">被替代</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Decision Table -->
+        <section class="bg-canvas border border-hairline rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface border-b border-hairline">
+                <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">决策内容与依据</th>
+                <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">状态</th>
+                <th class="py-sm px-md font-caption text-caption-bold text-slate" data-design-text-token="caption-bold">来源会议</th>
+                <th class="py-sm px-md font-caption text-caption-bold text-slate text-right" data-design-text-token="caption-bold">原文时间戳</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline-soft">
+              <tr data-status="decided" class="decision-row hover:bg-surface-soft transition-colors duration-state-change">
+                <td class="py-md px-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">项目下一阶段技术选型采用方案 B</span>
+                    <span class="font-caption text-caption text-slate" data-design-text-token="caption">依据：李四“技术选型上大家讨论下来都同意采用方案 B，那就定方案 B。”</span>
+                  </div>
+                </td>
+                <td class="py-md px-md">
+                  <span class="inline-flex items-center gap-xxs bg-card-tint-mint text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-semantic-success"></span>
+                    已决定
+                  </span>
+                </td>
+                <td class="py-md px-md font-body text-body-sm text-charcoal" data-design-text-token="body-sm">Q4 新版本产品评审会</td>
+                <td class="py-md px-md text-right">
+                  <a href="../meeting-detail/MeetingDetail.html" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:12:18 · U004</a>
+                </td>
+              </tr>
+
+              <tr data-status="under_discussion" class="decision-row hover:bg-surface-soft transition-colors duration-state-change">
+                <td class="py-md px-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">是否引入异步导出队列处理大文件</span>
+                    <span class="font-caption text-caption text-slate" data-design-text-token="caption">依据：仅作为方案提议提出，未形成最终结论，需下周继续评估。</span>
+                  </div>
+                </td>
+                <td class="py-md px-md">
+                  <span class="inline-flex items-center gap-xxs bg-card-tint-yellow text-brand-brown font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-yellow"></span>
+                    讨论中
+                  </span>
+                </td>
+                <td class="py-md px-md font-body text-body-sm text-charcoal" data-design-text-token="body-sm">Q4 新版本产品评审会</td>
+                <td class="py-md px-md text-right">
+                  <a href="../meeting-detail/MeetingDetail.html" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:24:09 · U058</a>
+                </td>
+              </tr>
+
+              <tr data-status="superseded" class="decision-row hover:bg-surface-soft transition-colors duration-state-change">
+                <td class="py-md px-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span class="font-body text-body-sm-medium text-slate line-through" data-design-text-token="body-sm-medium">客户端原型于本周五下班前交付</span>
+                    <span class="font-caption text-caption text-slate" data-design-text-token="caption">已被新决定取代：张三当场修正为“周四下班前交付”。</span>
+                  </div>
+                </td>
+                <td class="py-md px-md">
+                  <span class="inline-flex items-center gap-xxs bg-card-tint-gray text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">被替代</span>
+                </td>
+                <td class="py-md px-md font-body text-body-sm text-charcoal" data-design-text-token="body-sm">Q4 新版本产品评审会</td>
+                <td class="py-md px-md text-right">
+                  <a href="../meeting-detail/MeetingDetail.html" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:05:32 · U002</a>
+                </td>
+              </tr>
+
+              <tr data-status="decided" class="decision-row hover:bg-surface-soft transition-colors duration-state-change">
+                <td class="py-md px-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">本周发布窗口固定为周四晚 21:00</span>
+                    <span class="font-caption text-caption text-slate" data-design-text-token="caption">依据：研发与测试负责人共同确认并记录回滚预案。</span>
+                  </div>
+                </td>
+                <td class="py-md px-md">
+                  <span class="inline-flex items-center gap-xxs bg-card-tint-mint text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-semantic-success"></span>
+                    已决定
+                  </span>
+                </td>
+                <td class="py-md px-md font-body text-body-sm text-charcoal" data-design-text-token="body-sm">产品研发周会 · 第50周</td>
+                <td class="py-md px-md text-right">
+                  <a href="../meeting-detail/MeetingDetail.html" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:03:40 · U008</a>
+                </td>
+              </tr>
+
+              <tr data-status="decided" class="decision-row hover:bg-surface-soft transition-colors duration-state-change">
+                <td class="py-md px-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span class="font-body text-body-sm-medium text-ink" data-design-text-token="body-sm-medium">大客户复盘后优先优化导出链路性能</span>
+                    <span class="font-caption text-caption text-slate" data-design-text-token="caption">依据：客户反馈导出耗时过长，列为下周 P0 改进项。</span>
+                  </div>
+                </td>
+                <td class="py-md px-md">
+                  <span class="inline-flex items-center gap-xxs bg-card-tint-mint text-charcoal font-caption text-caption-bold rounded-full px-sm py-xxs" data-design-text-token="caption-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-semantic-success"></span>
+                    已决定
+                  </span>
+                </td>
+                <td class="py-md px-md font-body text-body-sm text-charcoal" data-design-text-token="body-sm">重点客户交付复盘会</td>
+                <td class="py-md px-md text-right">
+                  <a href="../meeting-detail/MeetingDetail.html" class="font-caption text-caption-bold text-link-blue hover:text-link-blue-pressed tabular-nums" data-design-text-token="caption-bold">00:11:05 · U019</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const pills = document.querySelectorAll('.filter-pill');
+    const rows = document.querySelectorAll('.decision-row');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const filter = pill.getAttribute('data-filter');
+        pills.forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle('bg-ink-deep', active);
+          p.classList.toggle('text-on-dark', active);
+          p.classList.toggle('bg-transparent', !active);
+          p.classList.toggle('text-slate', !active);
+          p.classList.toggle('border', !active);
+          p.classList.toggle('border-hairline', !active);
+        });
+        rows.forEach((r) => {
+          const show = filter === 'all' || r.getAttribute('data-status') === filter;
+          r.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
